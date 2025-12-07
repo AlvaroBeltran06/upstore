@@ -1,0 +1,114 @@
+
+        body { 
+            padding: 40px; 
+            background: #f4f4f4; 
+            font-family: 'Poppins', sans-serif; 
+        }
+        
+        .detail-card { 
+            background: white; 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 30px; 
+            border-radius: 10px; 
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1); 
+            border-top: 5px solid #e74c3c; 
+        }
+
+        /* --- CLASES FLEXIBLES (Reemplazan estilos en línea) --- */
+        .flex-header, .flex-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .header-info { 
+            display: flex; 
+            justify-content: space-between; 
+            margin-bottom: 20px; 
+            border-bottom: 1px solid #eee; 
+            padding-bottom: 10px; 
+        }
+        
+        /* Tablas */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* Permite deslizar en móvil */
+        }
+
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px; 
+            min-width: 500px; /* Fuerza scroll si es muy angosto */
+        }
+        
+        th, td { 
+            padding: 10px; 
+            border-bottom: 1px solid #eee; 
+            font-size: 14px; 
+        }
+        th { text-align: left; background: #f9f9f9; color: #555; }
+        
+        .total-box { 
+            font-size: 24px; 
+            font-weight: bold; 
+            text-align: right; 
+            margin-top: 20px; 
+            color: #333; 
+        }
+        
+        /* Botones */
+        .btn-print { background: #333; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-size: 14px; display: inline-block; text-align: center; }
+        .btn-refund { background: #e74c3c; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; border: none; cursor: pointer; font-size: 14px; font-weight: bold; width: auto; }
+        .btn-refund:hover { background: #c0392b; }
+        
+        .status-badge { padding: 5px 10px; border-radius: 5px; font-size: 12px; color: white; font-weight: bold; white-space: nowrap; }
+        .status-ok { background: #2ecc71; }
+        .status-bad { background: red; }
+        .status-warning { background: #f39c12; }
+
+        .history-section { margin-top: 30px; background: #fff0f0; padding: 15px; border-radius: 8px; border: 1px dashed #e74c3c; }
+        .history-title { color: #e74c3c; font-weight: bold; margin-bottom: 10px; }
+        .btn-small-print { background: #fff; border: 1px solid #333; color: #333; padding: 2px 8px; border-radius: 4px; text-decoration: none; font-size: 11px; white-space: nowrap; }
+        
+        .alert-locked { background-color: #f8d7da; color: #721c24; padding: 10px; border-radius: 5px; text-align: center; margin-bottom: 15px; border: 1px solid #f5c6cb; }
+
+        /* =========================================
+           RESPONSIVIDAD (MÓVIL)
+           ========================================= */
+        @media (max-width: 768px) {
+            body { padding: 15px; }
+            .detail-card { padding: 15px; }
+
+            /* Apilar Encabezados */
+            .header-info, .flex-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+            
+            .header-info > div { 
+                width: 100%; 
+                text-align: left !important; /* Forza alineación izquierda */
+            }
+
+            /* Apilar Botones de Acción */
+            .flex-actions {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .btn-print, .btn-refund, .flex-actions div {
+                width: 100%; /* Botones anchos */
+                box-sizing: border-box;
+            }
+            
+            /* Ajuste título */
+            h2 { font-size: 18px; margin: 0; }
+            
+            /* Total a la derecha pero ajustable */
+            .total-box { font-size: 20px; }
+        }
+    

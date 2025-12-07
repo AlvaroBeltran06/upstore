@@ -1,0 +1,111 @@
+        :root {
+            --rojoPrin: #e74c3c;
+        }
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: white; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        h2{
+          text-align: center; 
+          margin: 0; 
+          color: #333;
+        }
+
+        .login-container {
+            width: 280px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .logo-login {
+            width: 100%; 
+            max-width: 240px;
+            height: auto;
+            margin: 0 auto 10px auto;
+            display: block;
+        }
+
+        label {
+            font-weight: bold;
+            font-size: 14px;
+            color: #101010;
+        }
+
+        input[type="text"],
+        input[type="email"], 
+        input[type="password"] {
+            width: 92%; 
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+            font-family: inherit;
+            outline: none;
+            box-sizing: border-box; 
+            width: 100%;
+        }
+
+        input:focus {
+            border-color: var(--rojoPrin);
+        }
+
+        .password-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            font-size: 18px; 
+            color: #888;
+            user-select: none;
+        }
+
+        .botones-login {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        .btn-login {
+            width: 100%; 
+            padding: 12px;
+            background-color: var(--rojoPrin);
+            border: none;
+            border-radius: 6px;
+            color: white;
+            font-weight: bold;
+            font-size: 14px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        .btn-login:hover {
+            background-color: #c0392b; 
+        }
+
+        .btn-login:active {
+            transform: scale(0.97);
+        }
+
+        .error-msg {
+            color: #e74c3c;
+            font-size: 14px;
+            margin: 5px 0;
+            text-align: center;
+            background-color: #fadbd8;
+            padding: 8px;
+            border-radius: 4px;
+        }

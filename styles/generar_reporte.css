@@ -1,0 +1,54 @@
+
+        /* ESTILOS GENERALES (PC) */
+        body { font-family: 'Segoe UI', Arial, sans-serif; font-size: 12px; padding: 20px; margin: 0; background-color: #f4f4f4; }
+        
+        .report-container { background: white; padding: 20px; max-width: 1200px; margin: 0 auto; box-shadow: 0 0 10px rgba(0,0,0,0.1); }
+        
+        .header { text-align: center; margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px; }
+        .header h2 { margin: 0 0 5px 0; color: #333; }
+        .header h3 { margin: 0; color: #555; text-transform: uppercase; font-size: 14px; }
+
+        .info { display: flex; justify-content: space-between; margin-bottom: 15px; font-size: 11px; color: #555; background: #eee; padding: 8px; border-radius: 4px; }
+
+        /* TABLA RESPONSIVA (CLAVE PARA MÓVIL) */
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto; /* Permite scroll lateral */
+            -webkit-overflow-scrolling: touch; /* Suavidad en iPhone */
+        }
+
+        table { width: 100%; border-collapse: collapse; min-width: 800px; /* Fuerza el ancho para activar scroll */ }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; white-space: nowrap; /* Evita que el texto se rompa feo */ }
+        th { background-color: #f2f2f2; font-weight: bold; color: #333; }
+        tr:nth-child(even) { background-color: #fcfcfc; }
+        
+        .text-right { text-align: right; }
+        .total-row { font-weight: bold; background-color: #e8e8e8; }
+
+        /* BOTONES DE ACCIÓN */
+        .action-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 20px; }
+        .btn-print { padding: 10px 20px; background: #333; color: white; border: none; cursor: pointer; border-radius: 5px; text-decoration: none; font-weight: bold; font-size: 14px; }
+        .btn-close { background: #777; }
+        .btn-print:hover { opacity: 0.9; }
+
+        /* MEDIA QUERY PARA MÓVIL */
+        @media (max-width: 768px) {
+            body { padding: 10px; }
+            .report-container { padding: 10px; width: 100%; box-sizing: border-box; }
+            .info { flex-direction: column; gap: 5px; }
+            
+            /* Botones pegajosos arriba */
+            .action-bar { position: sticky; top: 0; background: rgba(255,255,255,0.95); padding: 10px 0; z-index: 100; border-bottom: 1px solid #ccc; width: 100%; }
+            .btn-print { flex: 1; text-align: center; padding: 12px; }
+        }
+
+        /* ESTILOS DE IMPRESIÓN (Limpio) */
+        @media print {
+            .no-print { display: none; }
+            body { background: white; padding: 0; }
+            .report-container { box-shadow: none; padding: 0; max-width: 100%; margin: 0; }
+            .table-responsive { overflow: visible; } /* En papel no hay scroll */
+            table { min-width: 100%; width: 100%; }
+            th, td { white-space: normal; } /* En papel sí permitimos saltos de línea */
+        }
+ 
