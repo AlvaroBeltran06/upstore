@@ -11,7 +11,7 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
 
-    // Evitar que el admin se elimine a sí mismo (opcional pero recomendado)
+    // Evitar que el admin se elimine a sí mismo
     if ($id == $_SESSION['id']) {
         echo "<script>alert('No puedes eliminar tu propia cuenta.'); window.location.href='home.php';</script>";
         exit();
@@ -21,7 +21,7 @@ if (isset($_GET['id'])) {
     $stmt->bind_param("i", $id);
 
     if ($stmt->execute()) {
-        header("Location: home.php"); // Redirigir al terminar
+        header("Location: home.php");
     } else {
         echo "Error al eliminar.";
     }

@@ -205,7 +205,7 @@ $iva = $total - $subtotal;
     </div>
 
     <script>
-        // Generar código de barras usando el folio de PHP
+        // Generar código usando el folio de PHP
         JsBarcode("#barcode", "<?php echo $folio; ?>", {
             format: "CODE128", 
             lineColor: "#000",

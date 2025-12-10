@@ -1,4 +1,4 @@
-<?php
+ <?php
 session_start();
 include 'conexion.php';
 
@@ -31,7 +31,7 @@ $sql_historial_dev = "SELECT d.*, u.nombre_completo as responsable
                       ORDER BY d.fecha DESC";
 $historial_dev = $conn->query($sql_historial_dev);
 
-// VARIABLE CLAVE
+
 $es_devolucion_total = ($venta['estado'] == 'DEVOLUCION');
 ?>
 

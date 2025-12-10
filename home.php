@@ -1,8 +1,7 @@
 <?php
 session_start();
-require 'conexion.php'; // Asegúrate de que existe
+require 'conexion.php';
 
-// Seguridad
 if (!isset($_SESSION['id'])) {
     header("Location: login.php");
     exit();
@@ -56,18 +55,18 @@ if (isset($_SESSION['alerta'])) {
             <div class="pos-products-grid" id="grid-productos"></div>
 
             <?php
-            // 1. OBTENER DATOS Y ORDENAR POR VENTAS
+            // se obtienen datos y se ordenan por ventas
             if (isset($conn)) {
-                // Hacemos un LEFT JOIN con ventas_detalle y SUMAMOS la cantidad vendida
-                // COALESCE pone un 0 si no se ha vendido nunca
-                $sql_data = "SELECT p.id, p.codigo, p.nombre, p.precio, p.imagen, e.cantidad as stock, 
-                                    COALESCE(SUM(vd.cantidad), 0) as total_vendidos
-                             FROM productos p 
-                             LEFT JOIN existencias e ON p.id = e.producto_id 
-                             LEFT JOIN ventas_detalle vd ON p.id = vd.producto_id
-                             WHERE p.activo = 1
-                             GROUP BY p.id
-                             ORDER BY total_vendidos DESC, p.nombre ASC"; // Más vendidos primero
+                
+                $sql_data = "SELECT p.id, p.codigo, p.nombre, p.precio, p.imagen, 
+                    MAX(e.cantidad) as stock, 
+                    COALESCE(SUM(vd.cantidad), 0) as total_vendidos
+             FROM productos p 
+             LEFT JOIN existencias e ON p.id = e.producto_id 
+             LEFT JOIN ventas_detalle vd ON p.id = vd.producto_id
+             WHERE p.activo = 1
+             GROUP BY p.id
+             ORDER BY total_vendidos DESC, p.nombre ASC";
                 
                 $res_data = $conn->query($sql_data);
                 $productos_array = [];
@@ -76,7 +75,7 @@ if (isset($_SESSION['alerta'])) {
                     // Pre-procesamos la imagen para que JS no batalle
                     $row['imagen_final'] = (!empty($row['imagen']) && file_exists($row['imagen'])) 
                                             ? $row['imagen'] 
-                                            : './product-images/productos_default.jpg'; // Asegúrate de tener esta imagen o usa la que tenías
+                                            : './product-images/productos_default.jpg';
                     
                     // Texto stock para mostrar
                     $row['texto_stock'] = ($row['stock'] <= 0) ? '0' : $row['stock'];
@@ -87,7 +86,6 @@ if (isset($_SESSION['alerta'])) {
                 }
             }
             ?>
-
             <script>
                 // Guardamos todo el inventario en una variable JS constante
                 const INVENTARIO_COMPLETO = <?php echo json_encode($productos_array); ?>;
@@ -202,13 +200,13 @@ if (isset($_SESSION['alerta'])) {
                         $param_busqueda = "&q_inv=1";
 
                         if (isset($conn)) {
-                            // --- CONFIGURACIÓN ---
-                            $registros_por_pagina = 10; // <--- BAJAMOS A 5 PARA PROBAR
+                            // configuracion
+                            $registros_por_pagina = 10;
                             $pagina_actual = isset($_GET['pagina']) ? (int)$_GET['pagina'] : 1;
                             if ($pagina_actual < 1) $pagina_actual = 1;
                             $offset = ($pagina_actual - 1) * $registros_por_pagina;
 
-                            // 1. Filtros
+                            //Filtros
                             $filtro_sql = " WHERE p.activo = 1 ";
                             
                             if (isset($_GET['q']) && $_GET['q'] != '') {
@@ -217,16 +215,16 @@ if (isset($_SESSION['alerta'])) {
                                 $param_busqueda = "&q=" . urlencode($_GET['q']) . "&q_inv=1"; 
                             }
 
-                            // 2. Contar Total (DEPURACIÓN)
+                            // Contar Total (DEPURACIÓN)
                             $sql_count = "SELECT COUNT(*) as total FROM productos p $filtro_sql";
                             $res_count = $conn->query($sql_count);
                             $row_count = $res_count->fetch_assoc();
                             $total_registros = $row_count['total'];
                             
-                            // Cálculo de páginas
+                            //Cálculo de páginas
                             $total_paginas = ceil($total_registros / $registros_por_pagina);
 
-                            // 3. Consulta Paginada
+                            //Consulta Paginada
                             $sql = "SELECT p.*, e.cantidad FROM productos p 
                                     LEFT JOIN existencias e ON p.id = e.producto_id 
                                     $filtro_sql 
@@ -408,7 +406,7 @@ if (isset($_SESSION['alerta'])) {
                                         $colorEstado = 'red';
                                         $textoEstado = 'DEVUELTA';
                                     } elseif ($esParcial) {
-                                        $colorEstado = '#f39c12'; // Naranja
+                                        $colorEstado = '#f39c12';
                                         $textoEstado = 'PARCIAL';
                                     }
                         ?>

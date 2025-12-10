@@ -15,18 +15,18 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $rol    = $_POST['rol'];
     $pass_encriptada = password_hash($pass, PASSWORD_DEFAULT);
     
-    // --- LÓGICA DE LA FOTO ---
-    $ruta_foto = null; // Por defecto nulo
+    
+    $ruta_foto = null; 
 
     // Verificamos si se subió una imagen
     if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
-        $nombre_archivo = time() . "_" . basename($_FILES['foto']['name']); // Nombre único
-        $directorio_destino = "user-photo/"; // Asegúrate de crear esta carpeta
+        $nombre_archivo = time() . "_" . basename($_FILES['foto']['name']); 
+        $directorio_destino = "user-photo/"; 
         $ruta_destino = $directorio_destino . $nombre_archivo;
 
         // Intentar mover el archivo
         if (move_uploaded_file($_FILES['foto']['tmp_name'], $ruta_destino)) {
-            $ruta_foto = $ruta_destino;
+            $ruta_foto = $ruta_destino; 
         }
     }
 

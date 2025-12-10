@@ -8,7 +8,7 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
     exit();
 }
 
-// 1. OBTENER DATOS DEL USUARIO
+// 1. obtener datos del usuario
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
     $stmt = $conn->prepare("SELECT * FROM usuarios WHERE id = ?");
@@ -18,14 +18,14 @@ if (isset($_GET['id'])) {
     $usuario = $result->fetch_assoc();
 }
 
-// 2. ACTUALIZAR DATOS
+// 2. actualizar datos
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id_user = $_POST['id'];
     $nombre = $_POST['nombre'];
     $email = $_POST['email'];
     $rol = $_POST['rol'];
     
-    // Lógica Foto: Si suben una nueva, la usamos. Si no, dejamos la que estaba.
+    // logica foto: si suben una nueva, la usamos. si no, dejamos la que estaba.
     $ruta_final = $_POST['foto_actual']; 
     if (isset($_FILES['foto']) && $_FILES['foto']['error'] === UPLOAD_ERR_OK) {
         $nombre_archivo = time() . "_" . basename($_FILES['foto']['name']);
@@ -35,13 +35,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         }
     }
 
-    // Lógica Contraseña: Si escriben una, la encriptamos. Si no, ignoramos ese campo.
+    // logica contraseña: si escriben una, la encriptamos. si no, ignoramos ese campo.
     if (!empty($_POST['password'])) {
         $pass_encriptada = password_hash($_POST['password'], PASSWORD_DEFAULT);
         $update = $conn->prepare("UPDATE usuarios SET nombre_completo=?, email=?, rol=?, foto=?, contraseña=? WHERE id=?");
         $update->bind_param("sssssi", $nombre, $email, $rol, $ruta_final, $pass_encriptada, $id_user);
     } else {
-        // Query SIN contraseña
+        // Query sin contraseña
         $update = $conn->prepare("UPDATE usuarios SET nombre_completo=?, email=?, rol=?, foto=? WHERE id=?");
         $update->bind_param("ssssi", $nombre, $email, $rol, $ruta_final, $id_user);
     }

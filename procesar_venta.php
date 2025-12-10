@@ -2,7 +2,6 @@
 session_start();
 include 'conexion.php';
 
-// 1. VALIDACIONES DE SEGURIDAD
 if (!isset($_SESSION['id'])) {
     header("Location: login.php");
     exit();
@@ -15,19 +14,19 @@ if (!isset($_SESSION['carrito']) || count($_SESSION['carrito']) == 0) {
     exit();
 }
 
-// 2. PREPARAR DATOS DE LA VENTA
+//prepara datos de la venta
 $usuario_id = $_SESSION['id'];
 $total_venta = 0;
 
-// Calcular total final desde el carrito
+//Calcular total final desde el carrito
 foreach ($_SESSION['carrito'] as $item) {
     $total_venta += $item['importe'];
 }
 
-// Generar Folio Único (Ej: V-20231202-183045)
+//genera folio unico
 $folio = "V-" . date('Ymd-His'); 
 
-// 3. INICIAR TRANSACCIÓN (Todo o Nada)
+//inicia transaccion
 $conn->begin_transaction();
 
 try {
@@ -65,11 +64,11 @@ try {
         }
     }
 
-    // 4. CONFIRMAR TRANSACCIÓN
+    //confirmacion
     $conn->commit();
 
-    // 5. LIMPIEZA Y REDIRECCIÓN
-    unset($_SESSION['carrito']); // Vaciar carrito
+    //redireccion
+    unset($_SESSION['carrito']);
     
     // Redirigir al Ticket enviando el folio
     header("Location: ticket.php?folio=" . $folio);

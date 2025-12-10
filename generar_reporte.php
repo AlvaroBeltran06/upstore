@@ -63,7 +63,7 @@ if ($tipo == 'inventario') {
     }
 }
 
-// --- SALIDA CSV ---
+// reporte csv
 if ($formato == 'csv') {
     $filename = "reporte_" . $tipo . "_" . date('Ymd') . ".csv";
     header('Content-Type: text/csv; charset=utf-8');

@@ -2,7 +2,7 @@
 session_start();
 include 'conexion.php';
 
-// Lógica PHP (Backend)
+
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $email = $_POST['email'];
     $pass  = $_POST['password'];

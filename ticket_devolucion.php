@@ -96,7 +96,6 @@ $productos = $conn->query($sql_det);
         </table>
 
         <div class="divider"></div>
-
         <div style="font-size:14px; font-weight:bold; text-align:right;">
             TOTAL REEMBOLSADO:<br>
             -$<?php echo number_format($encabezado['total_devuelto'], 2); ?>

@@ -2,13 +2,13 @@
 session_start();
 include 'conexion.php';
 
-// 1. SEGURIDAD
+
 if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
     header("Location: login.php");
     exit();
 }
 
-// 2. PROCESAR EL FORMULARIO
+// 2. info del formulario
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $codigo = $_POST['codigo'];
     $nombre = $_POST['nombre'];

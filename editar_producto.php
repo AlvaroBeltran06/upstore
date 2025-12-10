@@ -7,7 +7,7 @@ if (!isset($_SESSION['rol']) || $_SESSION['rol'] != 'admin') {
     exit();
 }
 
-// 1. OBTENER DATOS
+// 1. saca los datos
 if (isset($_GET['id'])) {
     $id = $_GET['id'];
     $stmt = $conn->prepare("SELECT p.*, e.cantidad FROM productos p LEFT JOIN existencias e ON p.id = e.producto_id WHERE p.id = ?");
@@ -23,15 +23,15 @@ if (isset($_GET['id'])) {
     }
 }
 
-// 2. PROCESAR ACTUALIZACIÓN
+// 2. procesa la actualizacion
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $id_prod = $_POST['id'];
     $codigo = $_POST['codigo'];
     $nombre = $_POST['nombre'];
-    $precio_compra = $_POST['precio_compra']; // NUEVO
+    $precio_compra = $_POST['precio_compra']; // nuevo
     $precio_venta = $_POST['precio_venta'];
     $descripcion = $_POST['descripcion'];
-    $nuevo_stock = $_POST['stock']; // STOCK EDITABLE
+    $nuevo_stock = $_POST['stock']; // stock editable
 
     $ruta_final = $_POST['imagen_actual']; 
     if (isset($_FILES['imagen']) && $_FILES['imagen']['error'] === UPLOAD_ERR_OK) {
@@ -45,14 +45,14 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conn->begin_transaction();
 
     try {
-        // A. Actualizar Producto (Incluyendo precio de compra)
+        // A. Actualizar Producto 
         $stmt_prod = $conn->prepare("UPDATE productos SET codigo=?, nombre=?, descripcion=?, precio_compra=?, precio=?, imagen=? WHERE id=?");
         $stmt_prod->bind_param("sssddsi", $codigo, $nombre, $descripcion, $precio_compra, $precio_venta, $ruta_final, $id_prod);
         
         if (!$stmt_prod->execute()) throw new Exception($stmt_prod->error);
 
-        // B. Actualizar Stock (Directamente)
-        // Verificamos si existe registro en existencias
+        // B. Actualizar stock 
+        // verifica si existe registro en existencias
         $check = $conn->query("SELECT id FROM existencias WHERE producto_id = $id_prod");
         if ($check->num_rows > 0) {
             $stmt_stock = $conn->prepare("UPDATE existencias SET cantidad = ? WHERE producto_id = ?");

@@ -9,11 +9,11 @@ if (!isset($_SESSION['rol'])) {
 
 if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $venta_id = $_POST['venta_id'];
-    $items = $_POST['items']; // Array [prod_id => cantidad]
-    $precios = $_POST['precios']; // Array [prod_id => precio]
+    $items = $_POST['items']; 
+    $precios = $_POST['precios'];
     $usuario_id = $_SESSION['id'];
 
-    // 1. FILTRAR ITEMS (Solo los que tienen cantidad > 0)
+    //filtra items
     $items_a_devolver = [];
     $total_reembolso = 0;
 
@@ -46,18 +46,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     $conn->begin_transaction();
 
     try {
-        // 2. INSERTAR ENCABEZADO DEVOLUCIÓN
+        
         $stmt_dev = $conn->prepare("INSERT INTO devoluciones (venta_id, usuario_id, total_devuelto) VALUES (?, ?, ?)");
         $stmt_dev->bind_param("iid", $venta_id, $usuario_id, $total_reembolso);
         $stmt_dev->execute();
         $devolucion_id = $conn->insert_id;
 
-        // Consultas preparadas
         $stmt_det_dev = $conn->prepare("INSERT INTO devoluciones_detalle (devolucion_id, producto_id, cantidad, precio_unitario, importe) VALUES (?, ?, ?, ?, ?)");
         $stmt_stock = $conn->prepare("UPDATE existencias SET cantidad = cantidad + ? WHERE producto_id = ?");
         $stmt_venta_det = $conn->prepare("UPDATE ventas_detalle SET cantidad_devuelta = cantidad_devuelta + ? WHERE venta_id = ? AND producto_id = ?");
 
-        // 3. PROCESAR CADA ITEM
         foreach ($items_a_devolver as $item) {
             // A. Guardar detalle de esta devolución
             $stmt_det_dev->bind_param("iiidd", $devolucion_id, $item['id'], $item['cant'], $item['precio'], $item['importe']);
@@ -72,8 +70,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             $stmt_venta_det->execute();
         }
 
-        // 4. CALCULAR NUEVO ESTADO DE LA VENTA
-        // Verificamos si queda algo "vivo" (cantidad original - devuelta > 0)
+        //calcula nuevo estado de la venta
         $sql_check = "SELECT SUM(cantidad - cantidad_devuelta) as pendientes 
                       FROM ventas_detalle 
                       WHERE venta_id = $venta_id";
@@ -92,7 +89,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         $conn->commit();
 
-        // 5. REDIRIGIR AL TICKET DE ESTA DEVOLUCIÓN (Usando ID)
+        //redirigir el ticket de esta devolucion
         header("Location: ticket_devolucion.php?id=" . $devolucion_id);
         exit();
 
